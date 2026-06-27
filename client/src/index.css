@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16243D;
+  --color-navy: #1E3A5F;
+  --color-navy-deep: #14283F;
+  --color-slate: #5B6B82;
+  --color-ember: #D97B4E;
+  --color-ember-deep: #B85F37;
+  --color-paper: #F7F5F0;
+  --color-paper-raised: #FFFFFF;
+  --color-line: #DDD8CC;
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --radius-card: 4px;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
