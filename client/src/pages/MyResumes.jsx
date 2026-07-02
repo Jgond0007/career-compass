@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { authFetch } from '../context/authFetch';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export default function MyResumes() {
   const { user, loading: authLoading } = useAuth();
@@ -20,7 +20,7 @@ export default function MyResumes() {
 
     async function fetchResumes() {
       try {
-        const res = await fetch(`${API_URL}/resumes`, { credentials: 'include' });
+        const res = await authFetch('/resumes');
         if (!res.ok) throw new Error('Failed to load resumes');
         const data = await res.json();
         setResumes(data.resumes);
@@ -38,10 +38,8 @@ export default function MyResumes() {
     if (!confirmed) return;
 
     try {
-      const res = await fetch(`${API_URL}/resumes/${id}`, {
-        method: 'DELETE',
-        credentials: 'include',
-      });
+      const res = await authFetch(`/resumes/${id}`, { method: 'DELETE' });
+
       if (!res.ok) throw new Error('Failed to delete');
       setResumes((prev) => prev.filter((r) => r._id !== id));
     } catch (err) {

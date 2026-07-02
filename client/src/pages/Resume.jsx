@@ -3,6 +3,7 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { useAuth } from '../context/AuthContext';
 import { useSearchParams } from 'react-router-dom';
+import { authFetch } from '../context/authFetch';
 
 const initialData = {
   fullName: '',
@@ -15,7 +16,7 @@ const initialData = {
   skills: '',
 };
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 
 export default function Resume() {
   const { user } = useAuth();
@@ -32,9 +33,8 @@ export default function Resume() {
 
     async function loadResume() {
       try {
-        const res = await fetch(`${API_URL}/resumes/${resumeIdFromUrl}`, {
-          credentials: 'include',
-        });
+        const res = await authFetch(`/resumes/${resumeIdFromUrl}`);
+
         if (!res.ok) throw new Error('Could not load resume');
         const result = await res.json();
         const r = result.resume;
@@ -118,10 +118,8 @@ export default function Resume() {
         : `${API_URL}/resumes`;
       const method = savedResumeId ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
+      const res = await authFetch(savedResumeId ? `/resumes/${savedResumeId}` : '/resumes', {
         method,
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify(payload),
       });
 
