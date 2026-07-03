@@ -113,9 +113,6 @@ export default function Resume() {
         skills: data.skills,
       };
 
-      const url = savedResumeId
-        ? `${API_URL}/resumes/${savedResumeId}`
-        : `${API_URL}/resumes`;
       const method = savedResumeId ? 'PUT' : 'POST';
 
       const res = await authFetch(savedResumeId ? `/resumes/${savedResumeId}` : '/resumes', {
